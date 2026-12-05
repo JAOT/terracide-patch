@@ -70,11 +70,11 @@ Tested with wine 9.0 (Ubuntu/Linux Mint), Intel Haswell GPU, at 320x200 up to 25
 
 ## Windows
 
-The patches don't depend on wine and should work on Windows too (e.g. with dgVoodoo2), but they **have not been tested there**. Keep the `.orig` backups.
+The patches don't depend on wine. They have been **confirmed working on Windows** too. Keep the `.orig` backups anyway.
 
 ## Português (resumo)
 
-Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro.
+Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. Também funciona no Windows.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
 
 ## Disclaimer
