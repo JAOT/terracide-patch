@@ -1,0 +1,80 @@
+# Terracide unofficial patch: wine, widescreen and high resolutions
+
+Unofficial patch for **Terracide** (SIMIS / Eidos Interactive, 1997), the 3D space shooter.
+It gets the game running under **wine on Linux** using wine's own DirectDraw. You don't need dgVoodoo2 or DxWnd.
+It also unlocks modern resolutions with a correct 16:9 field of view.
+
+![1920x1080 in-game](screenshots/ingame-1920x1080.png)
+
+## What it does
+
+| Group | Fix |
+|---|---|
+| `boot` | The game hangs on the SIMIS splash under wine: the `GetSystemPaletteEntries` check is forced to succeed. Also crashes with *privileged instruction* in `S3DTKW.DLL` (S3 port I/O): those two instructions become `nop`. |
+| `modes` | Graphics Configuration hid every mode wider than 1024. Now 1920x1080, 1920x1200, 2560x1440 and the others show up. |
+| `fov` | Hor+ field of view. The projection factor was `width / 320`, which zooms in at wide resolutions and pushes the 3D HUD off screen. Now it is `height / 240`, in all six places it is computed. |
+| `modeswitch` | Changing resolution while the game runs no longer leaves a black screen (only stars) under wine. |
+
+![1920x1200 after switching at runtime](screenshots/ingame-1920x1200.png)
+
+### Why the screen went black after changing mode (wine)
+
+The game keeps its textures in system memory. Wine's ddraw keeps a GPU copy of each one ("draw texture").
+When the mode changes in exclusive full screen, wined3d resets the device and that GPU copy is discarded. Wine still marks it as up to date, so it never uploads it again.
+Every textured triangle then renders black. The stars are drawn into the back buffer by the CPU, so they still showed. On Windows, system-memory textures are never lost, so the game never reloads them.
+
+The patch adds a 64-byte routine, [`texture_touch_stub.s`](texture_touch_stub.s), in the unused tail of `.text` (whose VirtualSize grows from `0xc4e6d` to `0xc5000`).
+It is called where the game re-registers each texture with the new Direct3D device. It does a `Lock`/`Unlock` on the surface, so wine uploads it again. On Windows it is harmless.
+
+| Before | After |
+|---|---|
+| ![before](screenshots/before-fix-black-screen.png) | ![after](screenshots/midmission-switch-1920x1080.png) |
+
+## Requirements
+
+- The original 1997 Terracide CD version (`TERAWIN.EXE` sha256 `e9722ee0…6de1`, `S3DTKW.DLL` sha256 `7eab7765…05ad6`). The game files are **not** included. You need your own copy.
+- Python 3 (only the standard library).
+
+## Installing
+
+```bash
+python3 terracide_patch.py /path/to/Terracide
+```
+
+- Each file is backed up as `TERAWIN.EXE.orig` / `S3DTKW.DLL.orig` before the first change.
+- Every patch checks the original bytes first. On an unknown version nothing is written.
+- Applying it twice is safe.
+
+Other options:
+
+```bash
+python3 terracide_patch.py --list                          # list the groups
+python3 terracide_patch.py /path/to/Terracide --skip fov   # everything except the FOV
+python3 terracide_patch.py /path/to/Terracide --revert     # undo
+```
+
+## Running on Linux (wine)
+
+Use the included [`terracide.sh`](terracide.sh), copied into the game folder. It forces wine's builtin ddraw (wined3d):
+
+```sh
+WINEDLLOVERRIDES="ddraw=b;d3dimm=b;winmm=n,b" wine TERAWIN.EXE
+```
+
+- **Resolution:** pick it in *Game → Graphics Configuration* (press `Alt` to show the menu bar). The game remembers the mode after a clean *File → Exit*.
+- **CD music:** without the CD, use the standalone virtual CD audio `winmm.dll` from [DxWnd](https://sourceforge.net/projects/dxwnd/) (`winmm.dll`, `winmm.ini`, `dxwplay.dll` and the ogg/vorbis DLLs), with the tracks in `Music/TrackNN.wav`. That is why `winmm=n,b` is in the overrides.
+
+Tested with wine 9.0 (Ubuntu/Linux Mint), Intel Haswell GPU, at 320x200 up to 2560x1440.
+
+## Windows
+
+The patches don't depend on wine and should work on Windows too (e.g. with dgVoodoo2), but they **have not been tested there**. Keep the `.orig` backups.
+
+## Português (resumo)
+
+Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro.
+Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
+
+## Disclaimer
+
+Not affiliated with SIMIS or Eidos. Terracide is a trademark of its respective owners. This repository contains only the patcher, the patch byte offsets and documentation; no game code or data.
