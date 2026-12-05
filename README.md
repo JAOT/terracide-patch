@@ -12,8 +12,10 @@ It also unlocks modern resolutions with a correct 16:9 field of view.
 |---|---|
 | `boot` | The game hangs on the SIMIS splash under wine: the `GetSystemPaletteEntries` check is forced to succeed. Also crashes with *privileged instruction* in `S3DTKW.DLL` (S3 port I/O): those two instructions become `nop`. |
 | `modes` | Graphics Configuration hid every mode wider than 1024. Now 1920x1080, 1920x1200, 2560x1440 and the others show up. |
-| `fov` | Hor+ field of view. The projection factor was `width / 320`, which zooms in at wide resolutions and pushes the 3D HUD off screen. Now it is `height / 240`, in all six places it is computed. |
+| `fov` | Hor+ field of view. The projection factor was `width / 320`, which zooms in at wide resolutions and pushes the 3D HUD off screen. Now it is `height / 240`, in all six places it is computed. At factor 6 and above (1440 lines or more) the game also moved its near clipping plane twice as far, cutting the HUD and the ship nose; that level is now capped. |
 | `modeswitch` | Changing resolution while the game runs no longer leaves a black screen (only stars) under wine. |
+
+![2560x1440 in-game](screenshots/ingame-2560x1440.png)
 
 ![1920x1200 after switching at runtime](screenshots/ingame-1920x1200.png)
 
