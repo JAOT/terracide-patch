@@ -70,11 +70,11 @@ Tested with wine 9.0 (Ubuntu/Linux Mint), Intel Haswell GPU, at 320x200 up to 25
 
 ## Windows
 
-The patches don't depend on wine. They have been **confirmed working on Windows** too. Keep the `.orig` backups anyway.
+Confirmed working on Windows. In a game folder already set up with **dgVoodoo2**, replace `TERAWIN.EXE` and `S3DTKW.DLL` with the patched files and run `TERAWIN.EXE` directly. **DxWnd is no longer needed.** dgVoodoo2 stays as the DirectDraw/Direct3D wrapper. Keep the `.orig` backups anyway.
 
 ## Português (resumo)
 
-Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. Também funciona no Windows.
+Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
 
 ## Disclaimer
