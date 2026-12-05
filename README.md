@@ -72,10 +72,35 @@ Tested with wine 9.0 (Ubuntu/Linux Mint), Intel Haswell GPU, at 320x200 up to 25
 
 Confirmed working on Windows. In a game folder already set up with **dgVoodoo2**, replace `TERAWIN.EXE` and `S3DTKW.DLL` with the patched files and run `TERAWIN.EXE` directly. **DxWnd is no longer needed.** dgVoodoo2 stays as the DirectDraw/Direct3D wrapper. Keep the `.orig` backups anyway.
 
+## Gamepad (AntiMicroX profile)
+
+The game's own joystick support is limited, so [`gamepad/Terracide.amgp`](gamepad/Terracide.amgp) maps an Xbox-style controller to the keyboard controls with [AntiMicroX](https://github.com/AntiMicroX/antimicrox) (Linux; on Flathub as `io.github.antimicrox.antimicrox`).
+
+| Controller | Key | Action |
+|---|---|---|
+| Left stick | Arrows | pitch / turn (stick up = nose down, flight style) |
+| Right stick | Home / End / Delete / PageDown | strafe up / down / left / right |
+| RT / LT | Q / E | fire main weapon / detonate |
+| RB / LB | A / Z | faster / slower |
+| A / B | X / C | fire left / right weapon |
+| X / Y | F / D | flare / roll |
+| D-pad up, right, down, left | 1 / 2 / 3 / 4 | cycle weapon types |
+| Back / Start | I / Esc | info / menu |
+| LS / RS click | V / G | camera / zoom |
+
+Load it in AntiMicroX, keep AntiMicroX running and set the game's control method to keyboard (otherwise the game also reads the pad itself).
+If AntiMicroX says it cannot open `/dev/uinput`, don't run it as root. Add a udev rule once instead, then reopen AntiMicroX (or log in again):
+
+```sh
+echo 'SUBSYSTEM=="misc", KERNEL=="uinput", OPTIONS+="static_node=uinput", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/60-antimicrox-uinput.rules
+sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=uinput
+```
+
 ## Português (resumo)
 
 Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
+Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp` (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root).
 
 ## Disclaimer
 
