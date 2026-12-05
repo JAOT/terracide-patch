@@ -88,7 +88,15 @@ The game's own joystick support is limited, so [`gamepad/Terracide.amgp`](gamepa
 | Back / Start | I / Esc | info / menu |
 | LS / RS click | V / G | camera / zoom |
 
-Load it in AntiMicroX, keep AntiMicroX running and set the game's control method to keyboard (otherwise the game also reads the pad itself).
+Load it in AntiMicroX and keep AntiMicroX running while you play.
+
+**Hide the pad from the game under wine.** Terracide also reads the joystick directly (winmm). On an Xbox-style pad the trigger axes rest at one end, not in the centre, so as soon as you touch the pad the ship keeps drifting (e.g. sliding left). Disable the pad for wine only; AntiMicroX still sees it. Either run `wine control joy.cpl`, select the controller and click *Disable*, or set it in the registry (use the name wine shows in `joy.cpl`; an Amazon pad appears as "Amazon Luna Controller"):
+
+```sh
+wine reg add 'HKCU\Software\Wine\DirectInput\Joysticks' /v 'Amazon Luna Controller' /t REG_SZ /d disabled /f
+```
+
+Restart the game afterwards. On Windows, JoyToKey or similar plus disabling the game's joystick use gives the same result.
 If AntiMicroX says it cannot open `/dev/uinput`, don't run it as root. Add a udev rule once instead, then reopen AntiMicroX (or log in again):
 
 ```sh
@@ -100,7 +108,7 @@ sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=uinput
 
 Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
-Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp` (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root).
+Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp` (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root). No wine, desliga o comando em `wine control joy.cpl` (senão o jogo também o lê e a nave anda sozinha).
 
 ## Disclaimer
 
