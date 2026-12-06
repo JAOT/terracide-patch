@@ -104,11 +104,33 @@ echo 'SUBSYSTEM=="misc", KERNEL=="uinput", OPTIONS+="static_node=uinput", TAG+="
 sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=uinput
 ```
 
+## Cheat codes
+
+Found in `TERAWIN.EXE` (checked with a case-insensitive compare). Type them in *Help → Cheats*, preferably during a mission. English and French builds use the English codes, the German build the German ones. The effects come from the game code and its own on-screen messages (`Data/teracide.zap`).
+
+| Code (EN/FR) | Code (DE) | Effect |
+|---|---|---|
+| `barnsley` | `Hebel` | Invulnerable (toggle) |
+| `welk` | `Klage` | All guns available |
+| `phaal` | `Otto` | Unlimited ammo (toggle) |
+| `clam_chariot` | `Pizza` | "Loads of cheats": invulnerable + unlimited ammo + all guns |
+| `batfinc` | `Camp` | Full shields |
+| `yams` | `Energie` | Refills energy/consumables (shows the wrong message, "GO ANYWHERE") |
+| `top_trumps` | `Mobil` | Refills everything to maximum |
+| `popov` | `frei` | Go anywhere: fly through walls (toggle) |
+| `nozzle` | `gnade` | Unlocks all episodes and levels |
+| `puff` | `Links` | Probably activates the level objective/exit (skip level), once per level |
+| `fill` | `fill` | Probably cycles the render fill mode (wireframe/solid) |
+| `drugssuck` | `bibel` | Probably toggles a debug overlay |
+
+The last three come from reading the code only and haven't been tried in game. Any cheat marks the game as cheated and zeroes that game's score counters.
+
 ## Português (resumo)
 
 Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
 Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp` (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root). No wine, desliga o comando em `wine control joy.cpl` (senão o jogo também o lê e a nave anda sozinha).
+Códigos de batota (*Help → Cheats*): ver a tabela "Cheat codes" acima (por exemplo `clam_chariot` liga invencível, munição ilimitada e todas as armas).
 
 ## Disclaimer
 
