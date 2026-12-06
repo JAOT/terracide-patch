@@ -120,10 +120,10 @@ Found in `TERAWIN.EXE` (checked with a case-insensitive compare). Type them in *
 | `popov` | `frei` | Go anywhere: fly through walls (toggle) |
 | `nozzle` | `gnade` | Unlocks all episodes and levels |
 | `puff` | `Links` | Probably activates the level objective/exit (skip level), once per level |
-| `fill` | `fill` | Probably cycles the render fill mode (wireframe/solid) |
+| `fill` | `fill` | Wireframe mode (toggle) |
 | `drugssuck` | `bibel` | Probably toggles a debug overlay |
 
-The last three come from reading the code only and haven't been tried in game. Any cheat marks the game as cheated and zeroes that game's score counters.
+`puff` and `drugssuck` come from reading the code only and haven't been tried in game. Any cheat marks the game as cheated and zeroes that game's score counters.
 
 ## Português (resumo)
 
