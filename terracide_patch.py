@@ -53,6 +53,8 @@ GROUPS = {
         ("TERAWIN.EXE", 0xC56C4, "cdcc4c3b", "8988883b", ".rdata 0x4c62c4: 1/320 -> 1/240"),
         ("TERAWIN.EXE", 0x8641E, "7d0c", "9090",
          "VA 0x48701e: projection level capped at 2 (otherwise at >=1440 lines the near plane doubles and clips the HUD)"),
+        ("TERAWIN.EXE", 0x85649, "0c", "0a",
+         "VA 0x486249: near clip plane no longer grows with resolution (the weapon close to the camera was clipped)"),
     ]),
     "modeswitch": ("Changing the video mode while the game runs no longer leaves a black screen (wine)", [
         ("TERAWIN.EXE", 0x180, "6d4e0c00", "00500c00", ".text VirtualSize 0xc4e6d -> 0xc5000"),
