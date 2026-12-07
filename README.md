@@ -103,7 +103,7 @@ A second profile, [`gamepad/Terracide-custom.amgp`](gamepad/Terracide-custom.amg
 | Y / A | A / Z | faster / slower |
 | LT | D | roll |
 | LB | C | fire right weapon |
-| RB | Enter | not a default key: bind it in *Game → Configure Keys* (e.g. to the main weapon) |
+| RB | Enter | fire main weapon (not a default key: bind Enter to the main weapon in *Game → Configure Keys*) |
 | D-pad right / left | next / previous weapon family | |
 | Back | 1 | photon family (resyncs the cycle) |
 
