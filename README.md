@@ -93,6 +93,21 @@ Load it in AntiMicroX and keep AntiMicroX running while you play.
 
 The weapon cycle uses six AntiMicroX sets, one per weapon family, so next and previous always agree. All other buttons are the same in every set, and the set number in the AntiMicroX window changes as you cycle. The cycle assumes you start on family 1. If you change weapons with the keyboard, press D-pad up to resync. A family you don't own yet is skipped by the game, but the cycle still moves on.
 
+A second profile, [`gamepad/Terracide-custom.amgp`](gamepad/Terracide-custom.amgp), is the author's own layout. It uses the same weapon cycle but different buttons:
+
+| Controller | Key | Action |
+|---|---|---|
+| Left stick | Arrows | pitch / turn |
+| Right stick up / down, D-pad up / down | Home / End | strafe up / down |
+| X / B | Delete / PageDown | strafe left / right |
+| Y / A | A / Z | faster / slower |
+| LT | D | roll |
+| LB | C | fire right weapon |
+| RB | Enter | not a default key: bind it in *Game → Configure Keys* (e.g. to the main weapon) |
+| D-pad right / left | next / previous weapon family | |
+| Back | 1 | photon family (resyncs the cycle) |
+
+
 **Hide the pad from the game under wine.** Terracide also reads the joystick directly (winmm). On an Xbox-style pad the trigger axes rest at one end, not in the centre, so as soon as you touch the pad the ship keeps drifting (e.g. sliding left). Disable the pad for wine only; AntiMicroX still sees it. Either run `wine control joy.cpl`, select the controller and click *Disable*, or set it in the registry (use the name wine shows in `joy.cpl`; an Amazon pad appears as "Amazon Luna Controller"):
 
 ```sh
@@ -132,7 +147,7 @@ Found in `TERAWIN.EXE` (checked with a case-insensitive compare). Type them in *
 
 Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
-Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp`, com setas esquerda/direita do D-pad para percorrer as armas (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root). No wine, desliga o comando em `wine control joy.cpl` (senão o jogo também o lê e a nave anda sozinha).
+Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp`, com setas esquerda/direita do D-pad para percorrer as armas; há também um segundo perfil, `gamepad/Terracide-custom.amgp`, com a disposição do autor (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root). No wine, desliga o comando em `wine control joy.cpl` (senão o jogo também o lê e a nave anda sozinha).
 Códigos de batota (*Help → Cheats*): ver a tabela "Cheat codes" acima (por exemplo `clam_chariot` liga invencível, munição ilimitada e todas as armas).
 
 ## Disclaimer
