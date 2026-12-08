@@ -2,7 +2,7 @@
 
 Unofficial patch for **Terracide** (SIMIS / Eidos Interactive, 1997), the 3D space shooter.
 It gets the game running under **wine on Linux** using wine's own DirectDraw. You don't need dgVoodoo2 or DxWnd.
-It also unlocks modern resolutions with a correct 16:9 field of view.
+It also unlocks modern resolutions with a correct 16:9 field of view and draws the levels much further ahead.
 
 ![1920x1080 in-game](screenshots/ingame-1920x1080.png)
 
@@ -14,6 +14,7 @@ It also unlocks modern resolutions with a correct 16:9 field of view.
 | `modes` | Graphics Configuration hid every mode wider than 1024. Now 1920x1080, 1920x1200, 2560x1440 and the others show up. |
 | `fov` | Hor+ field of view. The projection factor was `width / 320`, which zooms in at wide resolutions and pushes the 3D HUD off screen. Now it is `height / 240`, in all six places it is computed. At factor 6 and above (1440 lines or more) the game also moved its near clipping plane twice as far, cutting the HUD and the ship nose; that level is now capped. The polygon near clipping plane also grew with resolution (`500 << level`), so at 1080p the parts of the cockpit weapon closest to the camera were cut off. It now stays at the low-resolution value. |
 | `modeswitch` | Changing resolution while the game runs no longer leaves a black screen (only stars) under wine. |
+| `drawdist` | Longer draw distance. The next rooms at the end of a corridor are no longer black until you get close. See below. |
 
 ![2560x1440 in-game](screenshots/ingame-2560x1440.png)
 
@@ -32,6 +33,18 @@ It is called where the game re-registers each texture with the new Direct3D devi
 |---|---|
 | ![before](screenshots/before-fix-black-screen.png) | ![after](screenshots/midmission-switch-1920x1080.png) |
 
+### Draw distance
+
+The black area at the end of long corridors isn't fog or a limit in the executable. Every shape in the game (room, corridor, object) carries its own draw range: the third line of its `.FSD` file, inside `Shapes/levels/*/teracide.zap`. Corridors and rooms use 100 to 200, which shows only three or four corridor segments ahead. Large objects use thousands; the planet uses 8000.
+
+The `drawdist` group multiplies every range by 8, capped at 2000, and leaves ranges already above the cap alone. It rewrites the 16 level shape archives, keeping each original as `teracide.zap.orig`, and always starts from that copy, so you can re-run it with other values:
+
+```bash
+python3 terracide_patch.py /path/to/Terracide --only drawdist --drawdist-scale 4 --drawdist-max 1000
+```
+
+More geometry is drawn, so large areas cost more GPU time. Pieces of other rooms showing through walls are possible where the designers relied on the short range. Use `--only drawdist --revert` to undo only this part.
+
 ## Requirements
 
 - The original 1997 Terracide CD version (`TERAWIN.EXE` sha256 `e9722ee0…6de1`, `S3DTKW.DLL` sha256 `7eab7765…05ad6`). The game files are **not** included. You need your own copy.
@@ -43,7 +56,7 @@ It is called where the game re-registers each texture with the new Direct3D devi
 python3 terracide_patch.py /path/to/Terracide
 ```
 
-- Each file is backed up as `TERAWIN.EXE.orig` / `S3DTKW.DLL.orig` before the first change.
+- Each file is backed up as `TERAWIN.EXE.orig` / `S3DTKW.DLL.orig` (and `Shapes/levels/*/teracide.zap.orig` for `drawdist`) before the first change.
 - Every patch checks the original bytes first. On an unknown version nothing is written.
 - Applying it twice is safe.
 
@@ -145,7 +158,7 @@ Found in `TERAWIN.EXE` (checked with a case-insensitive compare). Type them in *
 
 ## Português (resumo)
 
-Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9 e troca de resolução com o jogo a correr sem ecrã negro. No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
+Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9, troca de resolução com o jogo a correr sem ecrã negro e distância de desenho maior (o fundo dos corredores deixa de ficar negro; ajustável com `--drawdist-scale` / `--drawdist-max`). No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
 Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp`, com setas esquerda/direita do D-pad para percorrer as armas; há também um segundo perfil, `gamepad/Terracide-custom.amgp`, com a disposição do autor (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root). No wine, desliga o comando em `wine control joy.cpl` (senão o jogo também o lê e a nave anda sozinha).
 Códigos de batota (*Help → Cheats*): ver a tabela "Cheat codes" acima (por exemplo `clam_chariot` liga invencível, munição ilimitada e todas as armas).
