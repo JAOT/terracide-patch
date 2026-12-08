@@ -77,7 +77,6 @@ WINEDLLOVERRIDES="ddraw=b;d3dimm=b;winmm=n,b" wine TERAWIN.EXE
 ```
 
 - **Resolution:** pick it in *Game → Graphics Configuration* (press `Alt` to show the menu bar). The game remembers the mode after a clean *File → Exit*.
-- **In a window:** `./terracide.sh --window 1920x1080` runs the game in a wine virtual desktop of its own, a normal window on your Linux desktop. Keep *Full Screen* ticked in Graphics Configuration: the game still thinks it is full screen, and the window resizes to whatever resolution you pick there, so choose one smaller than your screen. The game's own windowed mode (*Full Screen* unticked) doesn't work: it only renders in 16-bit colour, and on a 32-bit desktop it gives up and returns to full screen. If your wine prefix already has *Emulate a virtual desktop* turned on in `winecfg`, the plain `./terracide.sh` behaves the same way: a resolution smaller than the virtual desktop gives you a window.
 - **CD music:** without the CD, use the standalone virtual CD audio `winmm.dll` from [DxWnd](https://sourceforge.net/projects/dxwnd/) (`winmm.dll`, `winmm.ini`, `dxwplay.dll` and the ogg/vorbis DLLs), with the tracks in `Music/TrackNN.wav`. That is why `winmm=n,b` is in the overrides.
 
 Tested with wine 9.0 (Ubuntu/Linux Mint), Intel Haswell GPU, at 320x200 up to 2560x1440.
@@ -160,7 +159,6 @@ Found in `TERAWIN.EXE` (checked with a case-insensitive compare). Type them in *
 ## Português (resumo)
 
 Patch não oficial para o Terracide (1997) correr no wine sem dgVoodoo2/DxWnd, com resoluções altas, campo de visão 16:9, troca de resolução com o jogo a correr sem ecrã negro e distância de desenho maior (o fundo dos corredores deixa de ficar negro; ajustável com `--drawdist-scale` / `--drawdist-max`). No Windows basta substituir os dois ficheiros numa pasta com o dgVoodoo2 e correr o TERAWIN.EXE diretamente, sem DxWnd.
-Para jogar numa janela no Linux: `./terracide.sh --window 1920x1080`, com *Full Screen* ligado no jogo (a janela ajusta-se à resolução escolhida).
 Corre `python3 terracide_patch.py <pasta do jogo>`: faz cópia de segurança e verifica os bytes antes de alterar. Os ficheiros do jogo não estão incluídos.
 Para comando tipo Xbox: perfil AntiMicroX em `gamepad/Terracide.amgp`, com setas esquerda/direita do D-pad para percorrer as armas; há também um segundo perfil, `gamepad/Terracide-custom.amgp`, com a disposição do autor (ver tabela acima; regra udev para o `/dev/uinput`, sem correr como root). No wine, desliga o comando em `wine control joy.cpl` (senão o jogo também o lê e a nave anda sozinha).
 Códigos de batota (*Help → Cheats*): ver a tabela "Cheat codes" acima (por exemplo `clam_chariot` liga invencível, munição ilimitada e todas as armas).
